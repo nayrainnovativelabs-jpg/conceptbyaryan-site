@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal — conceptbyaryan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<header>
+  <div class="logo">conceptbyaryan</div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navOverlay" aria-label="Open menu">
+    <span class="nav-toggle-line"></span>
+    <span class="nav-toggle-line"></span>
+  </button>
+</header>
+
+<div class="nav-overlay" id="navOverlay" aria-hidden="true">
+  <nav>
+    <a href="index.html">Entry</a>
+    <a href="work.html">Artifacts</a>
+    <a href="writing.html">Marginalia</a>
+    <a href="about.html">Origin</a>
+    <a href="contact.html" aria-current="page">Signal</a>
+  </nav>
+  <span class="nav-overlay-hint">Esc, or click outside, to close</span>
+</div>
+
+<div class="page-hero">
+  <span class="hero-eyebrow">Signal</span>
+  <h1>Let's talk it through.</h1>
+</div>
+
+<div class="wrap">
+  <section id="contact">
+    <div class="contact">
+      <span class="kicker">Get in touch</span>
+      <h2>Have something in mind? Reach out directly.</h2>
+      <div class="contact-links">
+        <a href="mailto:hello@conceptbyaryan.com">hello@conceptbyaryan.com</a>
+        <a href="https://helloitsaryan.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <a class="btn" href="mailto:hello@conceptbyaryan.com">Start a conversation →</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span>© 2026 conceptbyaryan</span>
+  <span id="clock"></span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

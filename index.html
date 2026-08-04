@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>conceptbyaryan — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<header>
+  <div class="logo">conceptbyaryan</div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navOverlay" aria-label="Open menu">
+    <span class="nav-toggle-line"></span>
+    <span class="nav-toggle-line"></span>
+  </button>
+</header>
+
+<div class="nav-overlay" id="navOverlay" aria-hidden="true">
+  <nav>
+    <a href="index.html" aria-current="page">Entry</a>
+    <a href="work.html">Artifacts</a>
+    <a href="writing.html">Marginalia</a>
+    <a href="about.html">Origin</a>
+    <a href="contact.html">Signal</a>
+  </nav>
+  <span class="nav-overlay-hint">Esc, or click outside, to close</span>
+</div>
+
+<section class="hero">
+  <div class="watermark" data-speed="0.12">ARYAN — ARYAN — ARYAN</div>
+  <div class="blob blob-1" data-speed="-0.08"></div>
+  <div class="blob blob-2" data-speed="0.15"></div>
+  <div class="dash-mark" data-speed="0.06"></div>
+
+  <span class="hero-eyebrow">Concept &amp; Craft</span>
+  <h1 class="hero-title">This isn't a<br>portfolio. It's where<br><em>the work begins.</em></h1>
+  <p class="hero-sub">conceptbyaryan — a space to think, not a gallery to scroll. Step in, move your cursor, and see where it takes you.</p>
+
+  <div class="scroll-cue"><span class="dash"></span> Scroll to explore</div>
+</section>
+
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>Observe</span><span>Interpret</span><span>Refine</span><span>Repeat</span>
+    <span>Observe</span><span>Interpret</span><span>Refine</span><span>Repeat</span>
+  </div>
+</div>
+
+<section class="experience">
+  <div class="experience-inner">
+    <canvas id="experienceCanvas"></canvas>
+    <div class="experience-caption">
+      <h2>Every idea starts as a scattered field — move through it and watch it respond.</h2>
+      <span>Interactive field — pointer / touch</span>
+    </div>
+  </div>
+</section>
+
+<div class="index-cards">
+  <a class="index-card" href="work.html" data-cursor-big>
+    <span class="num">01</span>
+    <div>
+      <h3>Artifacts</h3>
+      <p>Selected projects and pieces — the actual archive, kept separate on purpose.</p>
+    </div>
+    <span class="go">Enter the artifacts →</span>
+  </a>
+  <a class="index-card" href="writing.html" data-cursor-big>
+    <span class="num">02</span>
+    <div>
+      <h3>Marginalia</h3>
+      <p>Notes in the margins — live from Substack, unfiltered and in progress.</p>
+    </div>
+    <span class="go">Read the margins →</span>
+  </a>
+  <a class="index-card" href="about.html" data-cursor-big>
+    <span class="num">03</span>
+    <div>
+      <h3>Origin</h3>
+      <p>Who's behind conceptbyaryan, how the work gets made, and what it's built on.</p>
+    </div>
+    <span class="go">Trace the origin →</span>
+  </a>
+  <a class="index-card" href="contact.html" data-cursor-big>
+    <span class="num">04</span>
+    <div>
+      <h3>Signal</h3>
+      <p>Have a project or an idea worth talking through? Start here.</p>
+    </div>
+    <span class="go">Send a signal →</span>
+  </a>
+</div>
+
+<footer>
+  <span>© 2026 conceptbyaryan</span>
+  <span id="clock"></span>
+</footer>
+
+<script src="main.js"></script>
+<script src="experience.js"></script>
+</body>
+</html>

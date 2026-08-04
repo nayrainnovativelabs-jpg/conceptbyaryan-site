@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artifacts — conceptbyaryan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<header>
+  <div class="logo">conceptbyaryan</div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navOverlay" aria-label="Open menu">
+    <span class="nav-toggle-line"></span>
+    <span class="nav-toggle-line"></span>
+  </button>
+</header>
+
+<div class="nav-overlay" id="navOverlay" aria-hidden="true">
+  <nav>
+    <a href="index.html">Entry</a>
+    <a href="work.html" aria-current="page">Artifacts</a>
+    <a href="writing.html">Marginalia</a>
+    <a href="about.html">Origin</a>
+    <a href="contact.html">Signal</a>
+  </nav>
+  <span class="nav-overlay-hint">Esc, or click outside, to close</span>
+</div>
+
+<div class="page-hero">
+  <span class="hero-eyebrow">Artifacts</span>
+  <h1>Selected work,<br>shown in full here.</h1>
+  <p>This is where the actual pieces live — the homepage is an entrance, not a preview. Everything below is real work, in progress or finished.</p>
+</div>
+
+<div class="wrap">
+  <section id="work">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Selected Work</span>
+        <h2>A short list, on purpose.</h2>
+      </div>
+      <p>Four pieces shown here — more gets added as the archive grows.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-item">
+        <div class="work-thumb"><div class="fill" data-parallax data-speed="0.12"><span>Image 01</span></div></div>
+        <div class="work-meta"><h3>Working title one</h3><span class="tag">2026 — Series</span></div>
+      </div>
+      <div class="work-item">
+        <div class="work-thumb"><div class="fill" data-parallax data-speed="0.16"><span>Image 02</span></div></div>
+        <div class="work-meta"><h3>Working title two</h3><span class="tag">2026 — Study</span></div>
+      </div>
+      <div class="work-item">
+        <div class="work-thumb"><div class="fill" data-parallax data-speed="0.1"><span>Image 03</span></div></div>
+        <div class="work-meta"><h3>Working title three</h3><span class="tag">2025 — Commission</span></div>
+      </div>
+      <div class="work-item">
+        <div class="work-thumb"><div class="fill" data-parallax data-speed="0.14"><span>Image 04</span></div></div>
+        <div class="work-meta"><h3>Working title four</h3><span class="tag">2025 — Personal</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span>© 2026 conceptbyaryan</span>
+  <span id="clock"></span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
