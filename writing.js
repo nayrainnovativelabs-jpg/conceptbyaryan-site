@@ -1,13 +1,17 @@
-const SUBSTACK_URL = 'https://helloitsaryan.substack.com';
-const FEED_URL = SUBSTACK_URL + '/feed';
-const API_URL = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(FEED_URL);
+// Marginalia: the latest published pieces from space (space.conceptbyaryan.com),
+// read straight from its Supabase database. The publishable key only reads what
+// row-level security already makes public (published pieces).
+const SPACE_URL = 'https://space.conceptbyaryan.com';
+const API_URL = 'https://yqunkfgleevnwwqyaegl.supabase.co/rest/v1/pieces'
+  + '?select=slug,kind,number,title,abstract,date&status=eq.published&order=date.desc&limit=9';
+const API_KEY = 'sb_publishable_tGYkccfl2w_fjvNRkZ5hCA_lbqtNYOs';
 
 const stateEl = document.getElementById('writingState');
 const listEl = document.getElementById('writingList');
 
 function formatDate(pubDate){
   if (!pubDate) return '';
-  const d = new Date(pubDate.replace(' ', 'T'));
+  const d = new Date(pubDate + 'T00:00:00');
   if (isNaN(d)) return '';
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
@@ -22,8 +26,11 @@ function renderPosts(items){
   listEl.textContent = '';
   items.forEach((item, i) => {
     const title = (item.title || 'Untitled').trim();
-    const link = item.link || SUBSTACK_URL;
-    const date = formatDate(item.pubDate);
+    const link = SPACE_URL + '/#/p/' + encodeURIComponent(item.slug);
+    const date = formatDate(item.date);
+    const kind = item.kind === 'paper'
+      ? 'Working paper' + (item.number ? ' ' + String(item.number).padStart(3, '0') : '')
+      : 'Essay';
 
     const a = document.createElement('a');
     a.className = 'writing-item';
@@ -39,12 +46,12 @@ function renderPosts(items){
     const h3 = document.createElement('h3');
     h3.textContent = title;
     const p = document.createElement('p');
-    p.textContent = excerptFrom(item.description);
+    p.textContent = excerptFrom(item.abstract);
     body.append(h3, p);
 
     const go = document.createElement('span');
     go.className = 'go';
-    go.textContent = (date ? date + ' — ' : '') + 'Read on Substack →';
+    go.textContent = kind + (date ? ' · ' + date : '') + ' — Read on space →';
 
     a.append(num, body, go);
     listEl.appendChild(a);
@@ -59,23 +66,21 @@ function showError(){
   const msg = document.createElement('span');
   msg.textContent = "Couldn't load live posts right now — read them directly on ";
   const link = document.createElement('a');
-  link.href = SUBSTACK_URL;
+  link.href = SPACE_URL;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.style.borderBottom = '1px solid var(--clay)';
-  link.textContent = 'Substack';
+  link.textContent = 'space';
   stateEl.append(msg, link, document.createTextNode('.'));
 }
 
 async function loadPosts(){
   try {
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error('Feed request failed: ' + res.status);
-    const data = await res.json();
-    if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) {
-      throw new Error('No posts in feed');
-    }
-    renderPosts(data.items.slice(0, 9));
+    const res = await fetch(API_URL, { headers: { apikey: API_KEY } });
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    const items = await res.json();
+    if (!Array.isArray(items) || !items.length) throw new Error('Nothing published');
+    renderPosts(items);
   } catch (err) {
     showError();
   }
