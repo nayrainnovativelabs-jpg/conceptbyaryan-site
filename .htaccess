@@ -1,0 +1,18 @@
+# conceptbyaryan.com — Hostinger
+# Note: aangan/ and space/ live inside this folder, so these rules reach them too.
+# Every rule here is limited to the main domain (or is harmless) for that reason.
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+# www → bare domain, one permanent redirect (also forces https)
+RewriteCond %{HTTP_HOST} ^www\.conceptbyaryan\.com$ [NC]
+RewriteRule ^ https://conceptbyaryan.com%{REQUEST_URI} [L,R=301]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
